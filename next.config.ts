@@ -1,0 +1,16 @@
+import type { NextConfig } from "next";
+
+const repository = process.env.GITHUB_REPOSITORY?.split("/")[1] ?? "";
+const isProjectSite = Boolean(
+  process.env.GITHUB_ACTIONS && repository && !repository.endsWith(".github.io"),
+);
+const basePath = isProjectSite ? `/${repository}` : "";
+
+const nextConfig: NextConfig = {
+  output: "export",
+  trailingSlash: true,
+  basePath,
+  assetPrefix: basePath || undefined,
+};
+
+export default nextConfig;
