@@ -81,6 +81,15 @@ export type ResumeContent = {
   languages: string[];
 };
 
+export type SiteContent = {
+  title: string;
+  englishTitle: string;
+  description: string;
+  projectEyebrow: string;
+  aboutNote: string;
+  footerNote: string;
+};
+
 export type DraftTemplate = {
   id: string;
   published: false;

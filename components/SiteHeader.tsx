@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { internalHref } from "@/lib/paths";
 
 const navigation = [
   { label: "Work", href: "/#work" },
@@ -11,15 +11,15 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="header-inner">
-        <Link className="brand" href="/" aria-label="返回首页">
+        <a className="brand" href={internalHref("/")} aria-label="返回首页">
           <span className="brand-dot" aria-hidden="true" />
           <span>PS / PORTFOLIO</span>
-        </Link>
+        </a>
         <nav aria-label="主导航">
           <ul className="nav-list">
             {navigation.map((item) => (
               <li key={item.label}>
-                <Link href={item.href}>{item.label}</Link>
+                <a href={internalHref(item.href)}>{item.label}</a>
               </li>
             ))}
           </ul>

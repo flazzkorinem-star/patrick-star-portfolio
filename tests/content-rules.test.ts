@@ -1,15 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { profile } from "@/content/profile";
-import { projects } from "@/content/projects";
+import { failedExperimentTemplates, projects, unpublishedProjectTemplates } from "@/content/projects";
+import { resume } from "@/content/resume";
+import { site } from "@/content/site";
 import { validateContent } from "@/scripts/content-rules";
 
 describe("内容检查", () => {
   it("默认模板通过本地内容检查", () => {
-    expect(validateContent({ profile, projects, deploy: false })).toEqual([]);
+    expect(validateContent({ profile, projects, resume, site, deploy: false })).toEqual([]);
   });
 
   it("默认模板被正式部署检查拒绝", () => {
-    const errors = validateContent({ profile, projects, deploy: true });
+    const errors = validateContent({ profile, projects, resume, site, deploy: true });
 
     expect(errors).toEqual(
       expect.arrayContaining([
@@ -26,9 +28,17 @@ describe("内容检查", () => {
     const errors = validateContent({
       profile,
       projects: [projects[0], { ...projects[1], slug: projects[0].slug }],
+      resume,
+      site,
       deploy: false,
     });
 
     expect(errors).toContain(`项目 slug 重复：${projects[0].slug}`);
+  });
+
+  it("草稿模板数量固定且全部未发布", () => {
+    expect(unpublishedProjectTemplates).toHaveLength(2);
+    expect(failedExperimentTemplates).toHaveLength(3);
+    expect([...unpublishedProjectTemplates, ...failedExperimentTemplates].every((item) => !item.published)).toBe(true);
   });
 });

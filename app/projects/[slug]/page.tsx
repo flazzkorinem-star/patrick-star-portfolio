@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectCover } from "@/components/ProjectCover";
 import { projects, publishedProjects } from "@/content/projects";
+import { internalHref } from "@/lib/paths";
 
 export const dynamicParams = false;
 
@@ -49,7 +49,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   return (
     <main id="main-content" className="case-page">
       <div className="case-breadcrumb">
-        <Link href="/#work">← All Work</Link>
+        <a href={internalHref("/#work")}>← All Work</a>
         <span>CASE 0{project.order} / 04</span>
       </div>
       <header className="case-hero">
@@ -60,7 +60,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <p className="case-oneliner">{project.oneLiner}</p>
           {project.date && <p className="case-date">{project.date}</p>}
         </div>
-        <ProjectCover slug={project.slug} title={project.title} order={project.order} />
+        <ProjectCover slug={project.slug} title={project.title} order={project.order} image={project.gallery[0]} />
       </header>
 
       <div className="case-summary">
@@ -110,8 +110,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
       </div>
 
       <nav className="case-pagination" aria-label="项目翻页">
-        {previous ? <Link href={`/projects/${previous.slug}/`}>← {previous.title}</Link> : <span />}
-        {next ? <Link href={`/projects/${next.slug}/`}>{next.title} →</Link> : <Link href="/#work">Back to Work ↑</Link>}
+        {previous ? <a href={internalHref(`/projects/${previous.slug}/`)}>← {previous.title}</a> : <span />}
+        {next ? <a href={internalHref(`/projects/${next.slug}/`)}>{next.title} →</a> : <a href={internalHref("/#work")}>Back to Work ↑</a>}
       </nav>
     </main>
   );

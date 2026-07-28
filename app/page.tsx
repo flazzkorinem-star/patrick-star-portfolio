@@ -1,16 +1,16 @@
-import Link from "next/link";
 import { ProjectCard } from "@/components/ProjectCard";
 import { StarfishMark } from "@/components/StarfishMark";
 import { profile } from "@/content/profile";
 import { publishedProjects } from "@/content/projects";
 import { site } from "@/content/site";
+import { internalHref } from "@/lib/paths";
 
 export default function HomePage() {
   const contactLinks = [
     profile.email ? { label: "Email", href: `mailto:${profile.email}` } : null,
     profile.linkedin ? { label: "LinkedIn", href: profile.linkedin } : null,
     profile.github ? { label: "GitHub", href: profile.github } : null,
-    ...profile.otherLinks.map((link) => ({ label: link.label, href: link.url })),
+    ...profile.otherLinks.filter((link) => link.url).map((link) => ({ label: link.label, href: link.url })),
   ].filter((link): link is { label: string; href: string } => Boolean(link));
 
   return (
@@ -22,9 +22,9 @@ export default function HomePage() {
           <p className="hero-role">{profile.role}</p>
           <p className="hero-headline">{profile.headline}</p>
           <div className="hero-actions">
-            <Link className="button button-primary" href="#work">View Selected Work</Link>
-            <Link className="button button-secondary" href="/resume/">Resume</Link>
-            <Link className="button button-ghost" href="#contact">Contact</Link>
+            <a className="button button-primary" href="#work">View Selected Work</a>
+            <a className="button button-secondary" href={internalHref("/resume/")}>Resume</a>
+            <a className="button button-ghost" href="#contact">Contact</a>
           </div>
           <p className="hero-note">Open to building AI products that make complex systems easier to understand and use.</p>
         </div>

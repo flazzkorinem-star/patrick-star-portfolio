@@ -1,0 +1,36 @@
+﻿**********************
+Windows PowerShell 脚本开始
+开始时间: 20260729004014
+用户名: DESKTOP-089VQ7H\CodexSandboxOffline
+RunAs 用户: DESKTOP-089VQ7H\CodexSandboxOffline
+配置名称: 
+计算机: DESKTOP-089VQ7H (Microsoft Windows NT 10.0.26200.0)
+主机应用程序: C:\WINDOWS\System32\WindowsPowerShell\v1.0\powershell.exe -NoProfile -Command try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}
+$verificationLog = Join-Path (Get-Location) 'docs\verification\final.log'; Start-Transcript -LiteralPath $verificationLog -Force; npm.cmd run content:check; $contentCode = $LASTEXITCODE; Write-Output "content:check exit code: $contentCode"; npm.cmd test; $unitCode = $LASTEXITCODE; Write-Output "test exit code: $unitCode"; npm.cmd run lint; $lintCode = $LASTEXITCODE; Write-Output "lint exit code: $lintCode"; npm.cmd run build; $buildCode = $LASTEXITCODE; Write-Output "build exit code: $buildCode"; npm.cmd run test:e2e; $e2eCode = $LASTEXITCODE; Write-Output "test:e2e exit code: $e2eCode"; npm.cmd run content:check:deploy; $deployCode = $LASTEXITCODE; Write-Output "content:check:deploy exit code: $deployCode (expected non-zero for template content)"; Stop-Transcript; if (($contentCode -ne 0) -or ($unitCode -ne 0) -or ($lintCode -ne 0) -or ($buildCode -ne 0) -or ($e2eCode -ne 0) -or ($deployCode -eq 0)) { exit 1 }
+进程 ID: 39424
+PSVersion: 5.1.26100.8875
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.8875
+BuildVersion: 10.0.26100.8875
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+已启动脚本，输出文件为 C:\Users\user\Desktop\2026 AI AGENT求职\6. 个人网站\docs\verification\final.log
+
+content:check exit code: 0
+
+test exit code: 0
+
+lint exit code: 0
+
+build exit code: 0
+
+test:e2e exit code: 0
+
+content:check:deploy exit code: 1 (expected non-zero for template content)
+**********************
+Windows PowerShell 脚本结束
+结束时间: 20260729004039
+**********************

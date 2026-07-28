@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { StarfishMark } from "@/components/StarfishMark";
 import { profile } from "@/content/profile";
 import { projects } from "@/content/projects";
 import { resume } from "@/content/resume";
 import type { ResumeEntry } from "@/content/types";
+import { internalHref } from "@/lib/paths";
 
 export const metadata: Metadata = { title: "Resume", description: `${profile.name} 的正式简历` };
 
@@ -38,7 +38,7 @@ export default function ResumePage() {
   return (
     <main id="main-content" className="resume-shell">
       <div className="resume-actions">
-        <Link href="/">← Back to portfolio</Link>
+        <a href={internalHref("/")}>← Back to portfolio</a>
         {profile.resumeDownloadEnabled && profile.resumePdfPath && (
           <a className="button button-primary" href={profile.resumePdfPath} download>Download PDF</a>
         )}

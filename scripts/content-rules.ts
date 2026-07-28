@@ -1,10 +1,12 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { Profile, Project } from "@/content/types";
+import type { Profile, Project, ResumeContent, SiteContent } from "@/content/types";
 
 type ValidationInput = {
   profile: Profile;
   projects: Project[];
+  resume: ResumeContent;
+  site: SiteContent;
   deploy: boolean;
 };
 
@@ -25,7 +27,7 @@ function publicProjectText(project: Project) {
   return JSON.stringify(project, (key, value) => (key === "editorNotes" ? undefined : value));
 }
 
-export function validateContent({ profile, projects, deploy }: ValidationInput) {
+export function validateContent({ profile, projects, resume, site, deploy }: ValidationInput) {
   const errors: string[] = [];
   const slugs = new Set<string>();
 
@@ -69,8 +71,8 @@ export function validateContent({ profile, projects, deploy }: ValidationInput) 
     if ([profile.shortBio, ...profile.about].some((text) => text.includes("填写"))) {
       errors.push("shortBio 或 about 仍包含模板提示");
     }
-    if (forbiddenPublicCopy.test(JSON.stringify(profile))) {
-      errors.push("公开个人文案包含禁用编辑提示词");
+    if (forbiddenPublicCopy.test(JSON.stringify([profile, resume, site]))) {
+      errors.push("公开网站或简历文案包含禁用编辑提示词");
     }
     for (const project of projects.filter((item) => item.published)) {
       if (!project.role.trim()) errors.push(`公开项目 ${project.slug} 的 role 为空`);

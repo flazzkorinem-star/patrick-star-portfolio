@@ -112,6 +112,10 @@ h2 { font-size: clamp(2.75rem, 5vw, 5rem); }
 .project-card { grid-column: span 6; border: 2px solid var(--ink); background: rgba(255,255,255,.22); box-shadow: var(--shadow); transition: transform 180ms ease, box-shadow 180ms ease; }
 .project-card:hover { transform: translate(-3px, -3px); box-shadow: 1rem 1rem 0 rgba(20,47,56,.14); }
 .project-cover { position: relative; height: 20rem; overflow: hidden; border-bottom: 2px solid var(--ink); background: var(--blue-soft); isolation: isolate; }
+.cover-image { z-index: -1; object-fit: cover; }
+.project-cover:has(.cover-image)::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(20,47,56,.08), rgba(20,47,56,.72)); }
+.project-cover:has(.cover-image) .cover-starfish { display: none; }
+.project-cover:has(.cover-image) .cover-title, .project-cover:has(.cover-image) .cover-label { color: white; text-shadow: 0 1px 4px rgba(0,0,0,.55); }
 .cover-compact { height: 14rem; }
 .cover-grid { position: absolute; inset: 0; z-index: -2; opacity: .3; background-image: linear-gradient(var(--ink) 1px, transparent 1px), linear-gradient(90deg, var(--ink) 1px, transparent 1px); background-size: 2rem 2rem; }
 .cover-number { position: absolute; left: 1rem; top: 0.65rem; font: 700 4rem/1 "Bodoni 72", Georgia, serif; opacity: .16; }

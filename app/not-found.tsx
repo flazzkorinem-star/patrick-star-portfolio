@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { StarfishMark } from "@/components/StarfishMark";
+import { internalHref } from "@/lib/paths";
 
 export default function NotFound() {
   return (
@@ -8,7 +8,7 @@ export default function NotFound() {
       <p className="eyebrow">404 / LOST AT SEA</p>
       <h1>这页沉到海底了。</h1>
       <p>你要找的内容不在当前档案里。</p>
-      <Link className="button button-primary" href="/">返回首页</Link>
+      <a className="button button-primary" href={internalHref("/")}>返回首页</a>
     </main>
   );
 }
