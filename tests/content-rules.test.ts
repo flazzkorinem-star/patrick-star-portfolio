@@ -6,22 +6,33 @@ import { site } from "@/content/site";
 import { validateContent } from "@/scripts/content-rules";
 
 describe("内容检查", () => {
+  it("使用已确认的公开个人资料", () => {
+    expect(profile).toMatchObject({
+      name: "项尹录",
+      role: "AI 产品经理",
+      location: "温州",
+      email: "filorezz@outlook.com",
+      phone: "19732135562",
+      github: "https://github.com/flazzkorinem-star",
+      availability: "",
+      linkedin: "",
+    });
+  });
+
   it("默认模板通过本地内容检查", () => {
     expect(validateContent({ profile, projects, resume, site, deploy: false })).toEqual([]);
   });
 
-  it("默认模板被正式部署检查拒绝", () => {
+  it("项目个人贡献未补充时仍被正式部署检查拒绝", () => {
     const errors = validateContent({ profile, projects, resume, site, deploy: true });
 
     expect(errors).toEqual(
       expect.arrayContaining([
-        expect.stringContaining("姓名"),
-        expect.stringContaining("职业定位"),
-        expect.stringContaining("邮箱"),
         expect.stringContaining("role"),
         expect.stringContaining("contributions"),
       ]),
     );
+    expect(errors.some((error) => /姓名|职业定位|邮箱/.test(error))).toBe(false);
   });
 
   it("重复 slug 会被拒绝", () => {

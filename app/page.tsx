@@ -7,7 +7,8 @@ import { internalHref } from "@/lib/paths";
 
 export default function HomePage() {
   const contactLinks = [
-    profile.email ? { label: "Email", href: `mailto:${profile.email}` } : null,
+    profile.email ? { label: "邮箱", href: `mailto:${profile.email}` } : null,
+    profile.phone ? { label: "电话", href: `tel:${profile.phone}` } : null,
     profile.linkedin ? { label: "LinkedIn", href: profile.linkedin } : null,
     profile.github ? { label: "GitHub", href: profile.github } : null,
     ...profile.otherLinks.filter((link) => link.url).map((link) => ({ label: link.label, href: link.url })),
@@ -17,6 +18,7 @@ export default function HomePage() {
     <main id="main-content">
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
+          <p className="preview-badge">内容完善中</p>
           <p className="eyebrow">PORTFOLIO / AI PRODUCT / 2026</p>
           <h1 id="hero-title">{profile.name}</h1>
           <p className="hero-role">{profile.role}</p>
@@ -62,7 +64,7 @@ export default function HomePage() {
           <p className="about-note">“{site.aboutNote}”</p>
         </div>
         <div className="about-copy">
-          <p className="about-lead">{profile.shortBio}</p>
+          {profile.shortBio && <p className="about-lead">{profile.shortBio}</p>}
           {profile.about.filter(Boolean).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           {(profile.location || profile.availability) && (
             <dl className="profile-facts">

@@ -53,6 +53,7 @@ export type Profile = {
   location: string;
   availability: string;
   email: string;
+  phone: string;
   linkedin: string;
   github: string;
   otherLinks: LinkItem[];

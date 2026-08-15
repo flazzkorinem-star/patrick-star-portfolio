@@ -57,6 +57,7 @@ export default function ResumePage() {
         <div className="resume-contact-line">
           {profile.location && <span>{profile.location}</span>}
           {profile.email && <a href={`mailto:${profile.email}`}>{profile.email}</a>}
+          {profile.phone && <a href={`tel:${profile.phone}`}>{profile.phone}</a>}
           {links.map((link) => <a href={link} key={link}>{link.replace(/^https?:\/\//, "")}</a>)}
         </div>
 
