@@ -46,7 +46,7 @@ export default function ResumePage() {
       <article className="resume-paper">
         <header className="resume-header">
           <div>
-            <p className="eyebrow">简历 / 内容完善中</p>
+            <p className="eyebrow">个人简历</p>
             <h1>{profile.name}</h1>
             <p className="resume-role">{profile.role}</p>
             <p className="resume-headline">{profile.headline}</p>

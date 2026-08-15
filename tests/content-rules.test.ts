@@ -9,7 +9,7 @@ describe("内容检查", () => {
   it("使用已确认的公开个人资料", () => {
     expect(profile).toMatchObject({
       name: "项尹录",
-      role: "AI 产品经理",
+      role: "AI 应用与产品实践者",
       location: "温州",
       email: "filorezz@outlook.com",
       phone: "19732135562",
@@ -17,6 +17,8 @@ describe("内容检查", () => {
       availability: "",
       linkedin: "",
     });
+    expect(profile.headline).toBe("从真实问题出发，使用 AI、Agent 和快速原型，把想法做成能运行、能验证的产品和系统。");
+    expect(site.title).toBe("派大星个人作品集");
   });
 
   it("默认模板通过本地内容检查", () => {

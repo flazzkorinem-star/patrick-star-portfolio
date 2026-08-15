@@ -18,7 +18,6 @@ export default function HomePage() {
     <main id="main-content">
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="preview-badge">内容完善中</p>
           <p className="eyebrow">作品集 / AI 产品 / 2026</p>
           <h1 id="hero-title">{profile.name}</h1>
           <p className="hero-role">{profile.role}</p>
@@ -28,7 +27,7 @@ export default function HomePage() {
             <a className="button button-secondary" href={internalHref("/resume/")}>简历</a>
             <a className="button button-ghost" href="#contact">联系</a>
           </div>
-          <p className="hero-note">关注 AI 产品、Agent 系统与复杂信息的产品化表达。</p>
+          <p className="hero-note">作品涉及知识检验、Agent 系统、互动叙事与风险分析。</p>
         </div>
         <div className="hero-visual" aria-hidden="true">
           <span className="bubble bubble-one" />
@@ -81,7 +80,7 @@ export default function HomePage() {
           <h2 id="contact-title">一起把有用的产品做出来。</h2>
         </div>
         <div className="contact-panel">
-          <p>欢迎交流 AI 产品、Agent 系统与产品实践。</p>
+          <p>欢迎交流 AI 应用、Agent 系统、产品实践与创意技术。</p>
           <ul className="contact-links">
             {contactLinks.map((link) => (
               <li key={link.label}>

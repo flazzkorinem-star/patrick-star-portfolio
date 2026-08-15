@@ -20,8 +20,8 @@ test("招聘者主流程与静态路由可用", async ({ page }) => {
   await page.goto("/");
 
   await expect(page.getByRole("heading", { level: 1 })).toContainText("项尹录");
-  await expect(page.getByText("AI 产品经理", { exact: true }).first()).toBeVisible();
-  await expect(page.getByText("内容完善中", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText("AI 应用与产品实践者", { exact: true }).first()).toBeVisible();
+  await expect(page.getByText(/内容.*完善/)).toHaveCount(0);
   await expect(page.getByRole("link", { name: "项目", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "简历", exact: true }).first()).toBeVisible();
   await expect(page.getByRole("link", { name: "联系", exact: true }).first()).toBeVisible();
@@ -56,8 +56,8 @@ test("招聘者主流程与静态路由可用", async ({ page }) => {
   await expect(page.getByRole("link", { name: "联系", exact: true }).last()).toBeVisible();
   for (const locator of [
     page.getByRole("heading", { level: 1 }),
-    page.getByText("AI 产品经理", { exact: true }).first(),
-    page.getByText("能从真实问题出发定义 AI 产品，并亲自使用 Agent、LLM 和快速原型把产品做出来、验证出来。", { exact: true }),
+    page.getByText("AI 应用与产品实践者", { exact: true }).first(),
+    page.getByText("从真实问题出发，使用 AI、Agent 和快速原型，把想法做成能运行、能验证的产品和系统。", { exact: true }),
     page.getByRole("link", { name: "查看精选项目" }),
     page.getByRole("link", { name: "简历", exact: true }).last(),
     page.getByRole("link", { name: "联系", exact: true }).last(),

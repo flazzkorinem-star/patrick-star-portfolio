@@ -1,6 +1,6 @@
-# 派大星个人求职网站
+# 派大星个人作品集
 
-一个求职信息优先、以原创海星视觉作为个人品牌的静态作品集。技术栈为 Next.js App Router、TypeScript strict 和结构化 CSS，可导出到 GitHub Pages。
+一个展示 AI 应用、Agent 系统与产品实践的静态作品集，以原创海星视觉作为个人品牌。技术栈为 Next.js App Router、TypeScript strict 和结构化 CSS，可导出到 GitHub Pages。
 
 ## 页面
 

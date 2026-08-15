@@ -2,8 +2,8 @@ import type { Profile } from "./types";
 
 export const profile: Profile = {
   name: "项尹录",
-  role: "AI 产品经理",
-  headline: "能从真实问题出发定义 AI 产品，并亲自使用 Agent、LLM 和快速原型把产品做出来、验证出来。",
+  role: "AI 应用与产品实践者",
+  headline: "从真实问题出发，使用 AI、Agent 和快速原型，把想法做成能运行、能验证的产品和系统。",
   shortBio: "",
   about: [],
   location: "温州",
