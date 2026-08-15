@@ -5,7 +5,7 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="footer-inner">
         <p>{site.footerNote}</p>
-        <p className="footer-index">SEA NOTE / 4387</p>
+        <p className="footer-index">海底档案 / 4387</p>
       </div>
     </footer>
   );

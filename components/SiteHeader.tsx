@@ -1,10 +1,10 @@
 import { internalHref } from "@/lib/paths";
 
 const navigation = [
-  { label: "Work", href: "/#work" },
-  { label: "Resume", href: "/resume/" },
-  { label: "About", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "项目", href: "/#work" },
+  { label: "简历", href: "/resume/" },
+  { label: "关于", href: "/#about" },
+  { label: "联系", href: "/#contact" },
 ] as const;
 
 export function SiteHeader() {
@@ -13,7 +13,7 @@ export function SiteHeader() {
       <div className="header-inner">
         <a className="brand" href={internalHref("/")} aria-label="返回首页">
           <span className="brand-dot" aria-hidden="true" />
-          <span>PS / PORTFOLIO</span>
+          <span>派大星 / 作品集</span>
         </a>
         <nav aria-label="主导航">
           <ul className="nav-list">

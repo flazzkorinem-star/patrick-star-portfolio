@@ -19,25 +19,25 @@ export default function HomePage() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="preview-badge">内容完善中</p>
-          <p className="eyebrow">PORTFOLIO / AI PRODUCT / 2026</p>
+          <p className="eyebrow">作品集 / AI 产品 / 2026</p>
           <h1 id="hero-title">{profile.name}</h1>
           <p className="hero-role">{profile.role}</p>
           <p className="hero-headline">{profile.headline}</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#work">View Selected Work</a>
-            <a className="button button-secondary" href={internalHref("/resume/")}>Resume</a>
-            <a className="button button-ghost" href="#contact">Contact</a>
+            <a className="button button-primary" href="#work">查看精选项目</a>
+            <a className="button button-secondary" href={internalHref("/resume/")}>简历</a>
+            <a className="button button-ghost" href="#contact">联系</a>
           </div>
-          <p className="hero-note">Open to building AI products that make complex systems easier to understand and use.</p>
+          <p className="hero-note">关注 AI 产品、Agent 系统与复杂信息的产品化表达。</p>
         </div>
         <div className="hero-visual" aria-hidden="true">
           <span className="bubble bubble-one" />
           <span className="bubble bubble-two" />
           <span className="bubble bubble-three" />
-          <div className="specimen-tag">SPECIMEN · P/01</div>
+          <div className="specimen-tag">样本 · P/01</div>
           <div className="rock-shape" />
           <StarfishMark className="hero-starfish" />
-          <p className="visual-caption">A curious product builder<br />from somewhere under the sea.</p>
+          <p className="visual-caption">认真做产品，<br />偶尔从海底换个角度看问题。</p>
         </div>
       </section>
 
@@ -45,9 +45,9 @@ export default function HomePage() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">{site.projectEyebrow}</p>
-            <h2 id="work-title">Selected Work</h2>
+            <h2 id="work-title">精选项目</h2>
           </div>
-          <p>Four products across AI learning, agents, interactive storytelling, and financial risk.</p>
+          <p>四个项目，涉及 AI 学习、Agent、互动叙事与投资风险。</p>
         </div>
         <div className="project-grid">
           {publishedProjects.map((project, index) => (
@@ -59,8 +59,8 @@ export default function HomePage() {
       <section className="section about-section" id="about" aria-labelledby="about-title">
         <div className="section-index" aria-hidden="true">A</div>
         <div className="about-heading">
-          <p className="eyebrow">ABOUT / WORKING STYLE</p>
-          <h2 id="about-title">About</h2>
+          <p className="eyebrow">关于 / 工作方式</p>
+          <h2 id="about-title">关于我</h2>
           <p className="about-note">“{site.aboutNote}”</p>
         </div>
         <div className="about-copy">
@@ -68,8 +68,8 @@ export default function HomePage() {
           {profile.about.filter(Boolean).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           {(profile.location || profile.availability) && (
             <dl className="profile-facts">
-              {profile.location && <div><dt>Location</dt><dd>{profile.location}</dd></div>}
-              {profile.availability && <div><dt>Status</dt><dd>{profile.availability}</dd></div>}
+              {profile.location && <div><dt>所在地</dt><dd>{profile.location}</dd></div>}
+              {profile.availability && <div><dt>状态</dt><dd>{profile.availability}</dd></div>}
             </dl>
           )}
         </div>
@@ -77,11 +77,11 @@ export default function HomePage() {
 
       <section className="section contact-section" id="contact" aria-labelledby="contact-title">
         <div>
-          <p className="eyebrow">CONTACT / SAY HELLO</p>
-          <h2 id="contact-title">Let&apos;s build something useful.</h2>
+          <p className="eyebrow">联系 / 保持沟通</p>
+          <h2 id="contact-title">一起把有用的产品做出来。</h2>
         </div>
         <div className="contact-panel">
-          <p>Interested in AI products, product systems, and creative technology.</p>
+          <p>欢迎交流 AI 产品、Agent 系统与产品实践。</p>
           <ul className="contact-links">
             {contactLinks.map((link) => (
               <li key={link.label}>

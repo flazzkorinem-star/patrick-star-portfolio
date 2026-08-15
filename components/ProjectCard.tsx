@@ -19,7 +19,7 @@ export function ProjectCard({ project, featured }: { project: Project; featured:
         <p>{project.oneLiner}</p>
         {project.projectContext && <p className="team-context">{project.projectContext}</p>}
         <a className="text-link" href={internalHref(`/projects/${project.slug}/`)} aria-label={`查看 ${project.title} 项目详情`}>
-          View Case Study <span aria-hidden="true">↗</span>
+          查看项目 <span aria-hidden="true">↗</span>
         </a>
       </div>
     </article>
